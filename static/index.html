@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantum Whisper — Qiskit BB84 & ML-KEM-768 Post-Quantum Platform</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="light-theme">
+
+  <!-- ======================================================= -->
+  <!-- MAIN 3-PANEL HORIZONTAL LAYOUT                          -->
+  <!-- ======================================================= -->
+  <div class="app-layout">
+
+    <!-- ============================================== -->
+    <!-- PANEL 1: ALICE CHAT PANEL                      -->
+    <!-- ============================================== -->
+    <section class="chat-panel" id="panelAlice">
+      <!-- Header -->
+      <div class="panel-header">
+        <div class="user-info">
+          <div class="avatar avatar-alice">A<span class="status-dot"></span></div>
+          <div>
+            <h2 class="user-name">Alice</h2>
+            <span class="user-subtitle">Quantum Transmitter (Station 01)</span>
+          </div>
+        </div>
+        <div class="badge-wrapper">
+          <span id="aliceKeyBadge" class="key-pill" title="Synchronized Quantum Secret Key">
+            <svg class="svg-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 2l-2 2m-1.5 1.5L14 9l-1.5-1.5-3 3 1.5 1.5L9 14l-4 4v4h4l4-4 1.5 1.5 3-3-1.5-1.5 3.5-3.5a6 6 0 1 0-8.5-8.5z"></path>
+            </svg>
+            <span id="aliceKeyText">0 BITS</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Chat Feed -->
+      <div class="messages-container" id="aliceMessages">
+        <div class="chat-welcome">
+          <div class="welcome-icon">
+            <svg class="svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+              <path d="M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6l2.1-2.1"></path>
+            </svg>
+          </div>
+          <p class="welcome-text">Station 01 — Channel Ready</p>
+          <span class="welcome-subtext">Quantum state preparation and BB84 photon channel initialized.</span>
+        </div>
+      </div>
+
+      <!-- Input Bar -->
+      <div class="input-bar">
+        <div class="input-wrapper">
+          <input type="text" id="aliceInput" placeholder="Message Bob..." autocomplete="off">
+          <span id="aliceCipherIndicator" class="cipher-pill-indicator">ML-KEM-768</span>
+        </div>
+        <button id="aliceSendBtn" class="send-btn send-alice" title="Transmit message to Bob">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- PANEL 2: BOB CHAT PANEL                        -->
+    <!-- ============================================== -->
+    <section class="chat-panel" id="panelBob">
+      <!-- Header -->
+      <div class="panel-header">
+        <div class="user-info">
+          <div class="avatar avatar-bob">B<span class="status-dot"></span></div>
+          <div>
+            <h2 class="user-name">Bob</h2>
+            <span class="user-subtitle">Quantum Receiver (Station 02)</span>
+          </div>
+        </div>
+        <div class="badge-wrapper">
+          <span id="bobKeyBadge" class="key-pill" title="Synchronized Quantum Secret Key">
+            <svg class="svg-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 2l-2 2m-1.5 1.5L14 9l-1.5-1.5-3 3 1.5 1.5L9 14l-4 4v4h4l4-4 1.5 1.5 3-3-1.5-1.5 3.5-3.5a6 6 0 1 0-8.5-8.5z"></path>
+            </svg>
+            <span id="bobKeyText">0 BITS</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Chat Feed -->
+      <div class="messages-container" id="bobMessages">
+        <div class="chat-welcome">
+          <div class="welcome-icon">
+            <svg class="svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <p class="welcome-text">Station 02 — Synchronized Terminal</p>
+          <span class="welcome-subtext">Incoming frames decrypted with synchronized post-quantum and QKD keys.</span>
+        </div>
+      </div>
+
+      <!-- Input Bar (Bob Reply) -->
+      <div class="input-bar">
+        <div class="input-wrapper">
+          <input type="text" id="bobInput" placeholder="Reply to Alice..." autocomplete="off">
+          <span id="bobCipherIndicator" class="cipher-pill-indicator">ML-KEM-768</span>
+        </div>
+        <button id="bobSendBtn" class="send-btn send-bob" title="Transmit reply to Alice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- PANEL 3: QUANTUM SECURITY & ENCRYPTION CONTROL -->
+    <!-- ============================================== -->
+    <aside class="control-panel" id="panelSecurity">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Security & Cryptography</h2>
+          <span class="panel-subtitle">QKD Reservoir & Channel Controls</span>
+        </div>
+        <div class="header-actions">
+          <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Light / Material Dark Theme" aria-label="Toggle theme">
+            <svg class="svg-icon-sm icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="svg-icon-sm icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <button id="btnQuickTour" class="pill-btn-small" title="Execute Protocol Verification Demo">Protocol Demo</button>
+        </div>
+      </div>
+
+      <div class="control-scroll">
+        <!-- 1. ENCRYPTION ON / OFF STATUS CARD (PRIMARY REQUIREMENT) -->
+        <div class="card security-card" id="encryptionStatusCard">
+          <div class="card-header-flex">
+            <div class="card-title-group">
+              <span id="lockIcon" class="status-icon">
+                <svg class="svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <div>
+                <div class="card-title" id="encryptionStatusTitle">Quantum & Post-Quantum Encryption Active</div>
+                <div class="card-desc" id="encryptionStatusDesc">Hybrid defense-in-depth: BB84 QKD + ML-KEM-768</div>
+              </div>
+            </div>
+            <!-- Toggle Switch -->
+            <label class="toggle-switch" title="Toggle Encryption ON or OFF">
+              <input type="checkbox" id="encryptionToggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <!-- Cipher Selection (Visible when Encryption is ON) -->
+          <div class="cipher-select-box" id="cipherSelectBox">
+            <span class="small-label">Cipher Engine:</span>
+            <div class="cipher-pills">
+              <button id="cipherMlkemBtn" class="cipher-btn active" data-cipher="ML-KEM-768">ML-KEM-768 (Post-Quantum)</button>
+              <button id="cipherAesBtn" class="cipher-btn" data-cipher="AES-256-GCM">AES-256-GCM</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. QUANTUM KEY RESERVOIR & HARVESTER -->
+        <div class="card key-card">
+          <div class="card-title-row">
+            <span class="card-title">BB84 Shared Key Reservoir</span>
+            <span id="reservoirBalanceText" class="balance-count">0 Bits (0 B)</span>
+          </div>
+
+          <div class="progress-track">
+            <div id="keyProgressBar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+
+          <!-- Batch Slider Control -->
+          <div class="batch-slider-group">
+            <div class="slider-header">
+              <span class="form-label">Batch Size:</span>
+              <span id="qubitBatchValue" class="slider-val">128 Photons</span>
+            </div>
+            <input type="range" id="qubitBatchSlider" min="32" max="512" step="16" value="128" class="custom-range" title="Slide to adjust photons per BB84 batch">
+            <div class="batch-ticks">
+              <span>32</span>
+              <span>128</span>
+              <span>256</span>
+              <span>512</span>
+            </div>
+          </div>
+
+          <div class="harvest-controls">
+            <button id="btnHarvestKeys" class="btn-primary">
+              <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+              </svg>
+              Transmit BB84 Photons
+            </button>
+          </div>
+
+          <!-- QBER Status Gauge -->
+          <div class="qber-row">
+            <div class="qber-info">
+              <span class="qber-label">Quantum Bit Error Rate (QBER):</span>
+              <span id="qberValueText" class="qber-value safe">0.00%</span>
+            </div>
+            <div class="qber-track">
+              <div id="qberBarFill" class="qber-fill safe" style="width: 0%;"></div>
+            </div>
+            <div class="qber-scale">
+              <span>0% (Nominal)</span>
+              <span class="threshold-marker">11.0% Shor-Preskill Bound</span>
+              <span>25% (Full Attack)</span>
+            </div>
+          </div>
+
+          <!-- Breach Alert Banner -->
+          <div id="breachAlertBanner" class="breach-alert hidden">
+            <div class="alert-header">
+              <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>SECURITY ALERT: SHOR-PRESKILL THRESHOLD EXCEEDED</span>
+            </div>
+            <div class="alert-body">QBER exceeded 11.0% bound. Wavefunction collapsed by third-party measurement; compromised key buffer discarded.</div>
+          </div>
+        </div>
+
+        <!-- 3. KEY ESTABLISHMENT PROTOCOL LIFECYCLE (BB84 + ML-KEM) -->
+        <div class="card key-lifecycle-card" id="keyLifecycleCard">
+          <div class="card-header-flex">
+            <div class="card-title-group">
+              <span class="status-icon lifecycle-icon">
+                <svg class="svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"></path>
+                </svg>
+              </span>
+              <div>
+                <div class="card-title">Key establishment</div>
+                <div class="card-desc" id="keyLifecycleSubtitle">BB84 QKD & Post-Quantum Protocol Lifecycle</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step Progression Pills -->
+          <div class="lifecycle-steps" id="lifecycleSteps">
+            <button class="step-pill" data-step="prepare">Prepare</button>
+            <button class="step-pill" data-step="transit">Transit</button>
+            <button class="step-pill" data-step="measure">Measure</button>
+            <button class="step-pill" data-step="sift">Sift</button>
+            <button class="step-pill" data-step="check">Check</button>
+            <button class="step-pill" data-step="mlkem" id="stepPillMlkem">ML-KEM</button>
+            <button class="step-pill active" data-step="derive">Derive key</button>
+          </div>
+
+          <!-- Explanatory Box for the active step -->
+          <div class="step-explanation-box" id="stepExplanationBox">
+            <p id="stepExplanationText">
+              HKDF-SHA256 mixes the leftover QKD bits and the ML-KEM secret into one AES-256 key, so breaking one method is not enough. Fingerprints: Alice <span class="mono-id" id="fpAlice">0x--</span>, Bob <span class="mono-id" id="fpBob">0x--</span>. They match.
+            </p>
+          </div>
+
+          <!-- Error Rate Bar in Sample with 11% Limit Line -->
+          <div class="sample-qber-box" id="sampleQberBox">
+            <div class="sample-qber-header">
+              <span id="sampleQberText">Error rate in the sample: 0.0%. The white line is the 11% limit.</span>
+            </div>
+            <div class="sample-qber-track">
+              <div id="sampleQberFill" class="sample-qber-fill safe" style="width: 0%;"></div>
+              <div class="sample-qber-limit-line" title="11.0% Shor-Preskill Bound"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. QUBIT TELEMETRY LOG TABLE -->
+        <div class="card qubit-log-card" id="qubitLogCard">
+          <div class="card-title-row">
+            <div class="terminal-title-flex">
+              <svg class="svg-icon-xs terminal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+              <span class="card-title">Qubit log</span>
+            </div>
+            <div class="qubit-log-actions">
+              <button id="btnToggleQubitView" class="pill-btn-small" title="Toggle First 24 / All Qubits">Show All</button>
+            </div>
+          </div>
+
+          <!-- Scrollable Qubit Table -->
+          <div class="qubit-table-container">
+            <table class="qubit-table" id="qubitTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Alice bit</th>
+                  <th>Alice qubit</th>
+                  <th>Bob basis</th>
+                  <th>Bob read</th>
+                  <th>Sifting</th>
+                  <th>Error check</th>
+                </tr>
+              </thead>
+              <tbody id="qubitTableBody">
+                <tr>
+                  <td colspan="7" class="qubit-empty">Transmit BB84 photons to view quantum state telemetry.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="qubit-table-footer" id="qubitTableFooter">
+            First 24 of 128 qubits. Z and X are the two bases.
+          </div>
+        </div>
+
+        <!-- 5. EAVESDROPPER (EVE) CONTROLS -->
+        <div class="card eve-card">
+          <div class="card-header-flex">
+            <div class="card-title-group">
+              <span class="status-icon eve-icon">
+                <svg class="svg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0 8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path>
+                </svg>
+              </span>
+              <div>
+                <div class="card-title">Eavesdropper (Eve) Interceptor</div>
+                <div class="card-desc">Simulate channel projective measurement & perturbation</div>
+              </div>
+            </div>
+            <label class="toggle-switch" title="Toggle Eve wiretap interception">
+              <input type="checkbox" id="eveToggle">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="form-label">Interception Rate:</span>
+              <span id="eveSliderText" class="slider-val">0%</span>
+            </div>
+            <input type="range" id="eveSlider" min="0" max="100" value="0" step="5" class="custom-range" disabled>
+            <div class="preset-buttons">
+              <button class="preset-btn" data-rate="0">0% Clean</button>
+              <button class="preset-btn" data-rate="25">25% Probe</button>
+              <button class="preset-btn" data-rate="50">50% Active</button>
+              <button class="preset-btn" data-rate="100">100% Intercept</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. WHAT EVE SEES & WIRETAP SNIFFER -->
+        <div class="card sniffer-card">
+          <div class="card-title-row">
+            <div class="terminal-title-flex">
+              <svg class="svg-icon-xs terminal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+              <span class="card-title">What Eve sees</span>
+            </div>
+            <span id="wiretapStatus" class="wiretap-tag">Listening</span>
+          </div>
+
+          <!-- Channel Diagram Header -->
+          <div class="eve-channel-subhead">
+            <span class="subhead-end">Alice</span>
+            <div class="subhead-line"></div>
+            <span class="subhead-end">Bob</span>
+          </div>
+
+          <!-- Eve Channel Telemetry Details -->
+          <div class="eve-telemetry-box" id="eveTelemetryBox">
+            <div class="eve-chan-status" id="eveQuantumChannelStatus">Quantum channel: Eve is not touching the qubits.</div>
+            <div class="eve-chan-desc" id="evePublicChannelDesc">
+              Public channel: she hears all basis announcements and revealed sample bits, plus the ML-KEM public key and ciphertext. None of it gives her the key.
+            </div>
+            <div class="eve-crypto-preview" id="eveCryptoPreview">
+              <div class="preview-line"><span class="preview-lbl">bases:</span> <span id="eveBasesSnippet" class="mono-snip">XZXZZZXZXXXZZZ...</span></div>
+              <div class="preview-line"><span class="preview-lbl">ek:</span> <span id="eveEkSnippet" class="mono-snip">51d6c5738119a543b963b51064bac9fc05954b23...</span></div>
+              <div class="preview-line"><span class="preview-lbl">ct:</span> <span id="eveCtSnippet" class="mono-snip">4e08a919124fdf278ddbfb1c55944338ea88aa93...</span></div>
+            </div>
+          </div>
+
+          <!-- Sniffed Wiretap Log -->
+          <div id="eveWiretapLog" class="wiretap-terminal">
+            <div class="wiretap-line muted">[SYSTEM] Classical sniffer initialized on TCP socket.</div>
+            <div class="wiretap-line muted">[STATUS] Active channel monitored. When encryption is enabled, payloads are protected by ML-KEM-768 lattice KEM and BB84 QKD.</div>
+          </div>
+        </div>
+
+        <!-- 5. TOOLS & ACTIONS -->
+        <div class="actions-card">
+          <button id="btnInspectCircuit" class="btn-secondary">
+            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="3"></circle>
+              <circle cx="18" cy="18" r="3"></circle>
+              <path d="M9 6h6a3 3 0 0 1 3 3v6"></path>
+            </svg>
+            Inspect Circuit
+          </button>
+          <button id="btnResetAll" class="btn-ghost">
+            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            Reset Key Pool
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL: QISKIT QUANTUM CIRCUIT INSPECTOR       -->
+  <!-- ============================================== -->
+  <dialog id="circuitModal" closedby="any" class="modal-dialog">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Qiskit BB84 Quantum Circuit Inspector</h3>
+        <button id="btnCloseModal" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Generated dynamically via <code>qiskit.QuantumCircuit(1, 1)</code> illustrating state preparation, Eve projective measurement, and Bob detection:</p>
+        <pre id="circuitOutput" class="circuit-code">Loading Qiskit circuit...</pre>
+      </div>
+      <div class="modal-footer">
+        <button id="btnRefreshCircuit" class="btn-secondary">Regenerate Sample</button>
+        <button id="btnCloseModalFooter" class="btn-primary">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Script -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
